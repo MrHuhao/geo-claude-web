@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEO-SEO Analyzer — AI Search Visibility Audit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Landing Hero -->
+  <section class="hero" id="heroSection">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="badge">Powered by Claude AI</div>
+      <h1>Your website's <span class="gradient-text">AI visibility</span>,<br>scored in minutes.</h1>
+      <p class="hero-sub">Audit how ChatGPT, Perplexity, Google AI Overviews, Gemini, and Bing Copilot see your website.<br>Get a comprehensive GEO score with actionable recommendations.</p>
+
+      <div class="input-card">
+        <div class="input-row">
+          <div class="input-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </div>
+          <input type="text" id="urlInput" placeholder="Enter website URL..." autocomplete="url" spellcheck="false">
+          <button class="btn-analyze" id="analyzeBtn">
+            <span class="btn-text">Analyze</span>
+            <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="mode-selector">
+          <button class="mode-btn active" data-mode="audit">Full Audit</button>
+          <button class="mode-btn" data-mode="quick">Quick Scan</button>
+          <button class="mode-btn" data-mode="citability">Citability</button>
+          <button class="mode-btn" data-mode="crawlers">Crawlers</button>
+          <button class="mode-btn" data-mode="technical">Technical</button>
+          <button class="mode-btn" data-mode="content">Content</button>
+          <button class="mode-btn" data-mode="schema">Schema</button>
+          <button class="mode-btn" data-mode="platforms">Platforms</button>
+        </div>
+      </div>
+
+      <!-- Features -->
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>AI Citability</h3>
+          <p>Score how likely AI engines will cite your content</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3>Crawler Access</h3>
+          <p>Check which AI crawlers can access your site</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Platform Readiness</h3>
+          <p>Platform-specific scores for 5 AI search engines</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏗️</div>
+          <h3>Schema & E-E-A-T</h3>
+          <p>Structured data and content quality analysis</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Progress -->
+  <section class="progress-section" id="progress">
+    <div class="progress-card">
+      <div class="progress-header">
+        <div class="analyzing-url" id="analyzingUrl"></div>
+        <div class="progress-percentage" id="progressPct">0%</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="progress-status" id="progressStatus">
+        <span class="pulse-dot"></span>
+        <span>Initializing...</span>
+      </div>
+      <div class="progress-steps">
+        <div class="step active" id="step-fetch">
+          <div class="step-dot"></div>
+          <span>Fetching</span>
+        </div>
+        <div class="step" id="step-analyze">
+          <div class="step-dot"></div>
+          <span>Analyzing</span>
+        </div>
+        <div class="step" id="step-score">
+          <div class="step-dot"></div>
+          <span>Scoring</span>
+        </div>
+        <div class="step" id="step-report">
+          <div class="step-dot"></div>
+          <span>Report</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results Dashboard -->
+  <section class="dashboard" id="dashboard">
+
+    <!-- Score Hero -->
+    <div class="result-header" id="resultHeader">
+      <div class="result-url" id="resultUrl"></div>
+      <div class="score-hero-row">
+        <div class="score-gauge">
+          <svg viewBox="0 0 200 200" class="gauge-svg">
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" id="gaugeStop1" stop-color="#e94560"/>
+                <stop offset="100%" id="gaugeStop2" stop-color="#e94560"/>
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <circle cx="100" cy="100" r="85" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="12"/>
+            <circle id="gaugeCircle" cx="100" cy="100" r="85" fill="none" stroke="url(#gaugeGrad)" stroke-width="12" stroke-linecap="round"
+              stroke-dasharray="534" stroke-dashoffset="534" transform="rotate(-90 100 100)" filter="url(#glow)"/>
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-number" id="gaugeNumber">0</div>
+            <div class="gauge-label">GEO Score</div>
+          </div>
+        </div>
+        <div class="score-meta">
+          <div class="score-verdict" id="scoreVerdict">Analyzing...</div>
+          <div class="score-summary" id="scoreSummary"></div>
+          <div class="meta-pills">
+            <span class="pill" id="pillCost"></span>
+            <span class="pill" id="pillDuration"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Scores -->
+    <div class="section-title">Score Breakdown</div>
+    <div class="category-grid" id="categoryGrid">
+      <div class="cat-card" id="cat-citability" data-key="ai_citability">
+        <div class="cat-icon">🎯</div>
+        <div class="cat-info">
+          <div class="cat-name">AI Citability</div>
+          <div class="cat-weight">25% weight</div>
+        </div>
+        <div class="cat-score-wrap">
+          <svg class="cat-ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4"/><circle class="cat-ring-fg" cx="24" cy="24" r="20" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="125.6" transform="rotate(-90 24 24)"/></svg>
+          <span class="cat-score-num">0</span>
+        </div>
+      </div>
+      <div class="cat-card" id="cat-brand" data-key="brand_authority">
+        <div class="cat-icon">🏆</div>
+        <div class="cat-info">
+          <div class="cat-name">Brand Authority</div>
+          <div class="cat-weight">20% weight</div>
+        </div>
+        <div class="cat-score-wrap">
+          <svg class="cat-ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4"/><circle class="cat-ring-fg" cx="24" cy="24" r="20" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="125.6" transform="rotate(-90 24 24)"/></svg>
+          <span class="cat-score-num">0</span>
+        </div>
+      </div>
+      <div class="cat-card" id="cat-content" data-key="content_eeat">
+        <div class="cat-icon">📝</div>
+        <div class="cat-info">
+          <div class="cat-name">Content E-E-A-T</div>
+          <div class="cat-weight">20% weight</div>
+        </div>
+        <div class="cat-score-wrap">
+          <svg class="cat-ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4"/><circle class="cat-ring-fg" cx="24" cy="24" r="20" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="125.6" transform="rotate(-90 24 24)"/></svg>
+          <span class="cat-score-num">0</span>
+        </div>
+      </div>
+      <div class="cat-card" id="cat-technical" data-key="technical">
+        <div class="cat-icon">⚙️</div>
+        <div class="cat-info">
+          <div class="cat-name">Technical SEO</div>
+          <div class="cat-weight">15% weight</div>
+        </div>
+        <div class="cat-score-wrap">
+          <svg class="cat-ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4"/><circle class="cat-ring-fg" cx="24" cy="24" r="20" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="125.6" transform="rotate(-90 24 24)"/></svg>
+          <span class="cat-score-num">0</span>
+        </div>
+      </div>
+      <div class="cat-card" id="cat-schema" data-key="schema">
+        <div class="cat-icon">🔗</div>
+        <div class="cat-info">
+          <div class="cat-name">Schema Markup</div>
+          <div class="cat-weight">10% weight</div>
+        </div>
+        <div class="cat-score-wrap">
+          <svg class="cat-ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4"/><circle class="cat-ring-fg" cx="24" cy="24" r="20" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="125.6" transform="rotate(-90 24 24)"/></svg>
+          <span class="cat-score-num">0</span>
+        </div>
+      </div>
+      <div class="cat-card" id="cat-platform" data-key="platform_optimization">
+        <div class="cat-icon">🌐</div>
+        <div class="cat-info">
+          <div class="cat-name">Platform Optimization</div>
+          <div class="cat-weight">10% weight</div>
+        </div>
+        <div class="cat-score-wrap">
+          <svg class="cat-ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4"/><circle class="cat-ring-fg" cx="24" cy="24" r="20" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="125.6" transform="rotate(-90 24 24)"/></svg>
+          <span class="cat-score-num">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Executive Summary -->
+    <div class="section-title" id="execSummaryTitle" style="display:none">Executive Summary</div>
+    <div class="exec-card" id="execSummaryCard" style="display:none">
+      <div class="exec-text" id="execSummaryContent"></div>
+    </div>
+
+    <!-- Platform Readiness -->
+    <div class="section-title" id="platformTitle" style="display:none">AI Platform Readiness</div>
+    <div class="platform-card" id="platformCard" style="display:none">
+      <div id="platformBars"></div>
+    </div>
+
+    <!-- Key Findings -->
+    <div class="section-title" id="findingsTitle" style="display:none">Key Findings</div>
+    <div id="findingsContainer" style="display:none"></div>
+
+    <!-- Action Plan -->
+    <div class="section-title" id="actionTitle" style="display:none">Prioritized Action Plan</div>
+    <div id="actionContainer" style="display:none"></div>
+
+    <!-- Crawler Access -->
+    <div class="section-title" id="crawlerTitle" style="display:none">AI Crawler Access</div>
+    <div class="crawler-card" id="crawlerCard" style="display:none">
+      <table class="crawler-table" id="crawlerTable"></table>
+    </div>
+
+    <!-- Full Report -->
+    <div class="section-title" id="reportTitle" style="display:none">Full Analysis Report</div>
+    <div class="report-card" id="reportCard" style="display:none">
+      <div class="report-content" id="reportContent"></div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions-bar" id="actionsBar" style="display:none">
+      <button class="btn-action primary" onclick="downloadPdf()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download PDF Report
+      </button>
+      <button class="btn-action" onclick="newAudit()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        New Audit
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>GEO-SEO Analyzer</span>
+      <span class="footer-sep">·</span>
+      <span>Powered by Claude Code</span>
+      <span class="footer-sep">·</span>
+      <span>GEO-first, SEO-supported</span>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

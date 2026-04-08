@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "geo-web",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["/tmp/geo-web/app.py"],
+      "port": 8090
+    }
+  ]
+}

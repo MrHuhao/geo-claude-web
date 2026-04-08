@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Claude_Preview__preview_start",
+      "Bash(pkill -f \"python3.*app.py\")",
+      "Bash(python3 web/app.py)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8090/)",
+      "Bash(chmod +x /Users/mori/Downloads/geo-seo-claude-main/web/start.sh)",
+      "Bash(pkill -f \"python3 web/app.py\")",
+      "Bash(xargs kill:*)",
+      "Bash(python3 -c \"import ast; ast.parse\\(open\\('/Users/mori/Downloads/geo-seo-claude-main/web/app.py'\\).read\\(\\)\\); print\\('OK'\\)\")"
+    ]
+  }
+}

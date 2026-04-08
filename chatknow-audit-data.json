@@ -1,0 +1,136 @@
+{
+  "url": "https://www.chatknow.com/",
+  "brand_name": "ChatKnow",
+  "date": "2026-04-08",
+  "geo_score": 35,
+  "scores": {
+    "ai_citability": 29,
+    "brand_authority": 22,
+    "content_eeat": 38,
+    "technical": 65,
+    "schema": 35,
+    "platform_optimization": 27
+  },
+  "platforms": {
+    "Google AI Overviews": 30,
+    "ChatGPT": 25,
+    "Perplexity": 25,
+    "Gemini": 30,
+    "Bing Copilot": 25
+  },
+  "executive_summary": "This report presents the findings of a comprehensive Generative Engine Optimization (GEO) audit conducted on ChatKnow (www.chatknow.com), a SaaS platform for cross-border marketing and communication. The overall GEO Score is 35/100, placing the site in the Needs Attention tier. The core issue is threefold: (1) all content is in Chinese only, making it invisible to English-language AI systems that serve the majority of global AI search volume; (2) zero brand presence on major English-language platforms (Wikipedia, Reddit, YouTube, LinkedIn, G2, Capterra); and (3) anonymous company identity with no named authors, no leadership team, and no security certifications despite handling customer communication data. Technical foundations (65/100) are the strongest area -- WordPress SSR ensures AI crawlers can access content, and no AI crawlers are blocked. Implementing the prioritized quick wins could raise the score to 45-50 within two weeks.",
+  "findings": [
+    {
+      "severity": "critical",
+      "title": "All Content in Chinese Only",
+      "description": "English-language AI systems (ChatGPT, Claude, Perplexity, Google AI Overviews) cannot cite Chinese content in English responses. This is the single largest barrier to AI visibility. Creating English versions of key pages could raise citability from 28 to 50+."
+    },
+    {
+      "severity": "critical",
+      "title": "No llms.txt File",
+      "description": "No llms.txt file exists at /llms.txt. This emerging standard helps AI systems understand site structure and find key content. Easy to implement with high impact."
+    },
+    {
+      "severity": "critical",
+      "title": "Zero Brand Presence on Major Platforms",
+      "description": "No Wikipedia article, no Reddit discussions, no YouTube channel, no LinkedIn company page, no G2/Capterra/Trustpilot profiles. Brand mentions correlate 3x more strongly with AI visibility than backlinks."
+    },
+    {
+      "severity": "critical",
+      "title": "Anonymous Company Identity",
+      "description": "No founding date, no named leadership team, no physical address, no security certifications (SOC 2, ISO 27001) despite handling customer chat data across 18+ messaging platforms."
+    },
+    {
+      "severity": "critical",
+      "title": "Privacy Policy Page Fails to Load",
+      "description": "The /privacy page returned connection errors during testing. For a SaaS handling multilingual customer communications, a functional privacy policy is non-negotiable for both trust and compliance."
+    },
+    {
+      "severity": "high",
+      "title": "Security Headers Completely Missing",
+      "description": "No HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, or Permissions-Policy headers. All can be added via the Cloudflare dashboard with zero code changes."
+    },
+    {
+      "severity": "high",
+      "title": "Organization Schema Missing sameAs and Logo",
+      "description": "Organization schema exists but has zero cross-platform entity links (sameAs) and no logo property. AI models cannot build a knowledge graph for ChatKnow without these."
+    },
+    {
+      "severity": "high",
+      "title": "No SoftwareApplication Schema",
+      "description": "As a SaaS product, ChatKnow has no product schema anywhere on the site. SoftwareApplication schema with offers, featureList, and operatingSystem is critical for AI discoverability."
+    },
+    {
+      "severity": "high",
+      "title": "Anonymous Author Bylines",
+      "description": "All 132+ blog posts are attributed to 'editor' with no real name, credentials, or LinkedIn profile. This provides zero E-E-A-T expertise signal to AI systems."
+    },
+    {
+      "severity": "medium",
+      "title": "No Image Dimensions (CLS Risk)",
+      "description": "Not a single image on the site has width/height attributes, creating high risk for Cumulative Layout Shift and poor Core Web Vitals scores."
+    },
+    {
+      "severity": "medium",
+      "title": "Blog URLs Use Opaque Numeric IDs",
+      "description": "Blog posts use /archives/1404 format instead of semantic URLs. Chinese characters in tag/category URLs create encoding issues."
+    },
+    {
+      "severity": "medium",
+      "title": "230 Thin Tag Archive Pages",
+      "description": "Tag archive pages likely contain thin content and waste crawl budget for both traditional and AI crawlers."
+    },
+    {
+      "severity": "low",
+      "title": "No og:image or twitter:image Meta Tags",
+      "description": "Social shares and AI system previews have no visual element, reducing click-through and citation likelihood."
+    },
+    {
+      "severity": "low",
+      "title": "No speakable Schema Property",
+      "description": "Content is not explicitly marked for AI assistant consumption via the speakable specification."
+    }
+  ],
+  "quick_wins": [
+    {"action": "Create and deploy /llms.txt file", "impact": "llms.txt score: 0 -> 70+, ~30 min effort"},
+    {"action": "Add all security headers via Cloudflare dashboard", "impact": "Technical score: +15 points, ~15 min"},
+    {"action": "Add sameAs links to Organization schema", "impact": "Schema score: +15 points"},
+    {"action": "Add logo property to Organization schema", "impact": "Schema score: +5 points, enables rich results"},
+    {"action": "Add width/height attributes to all images", "impact": "Technical CWV score: +10 points"},
+    {"action": "Add og:image and twitter:image meta tags", "impact": "Platform optimization: +5 points"}
+  ],
+  "medium_term": [
+    {"action": "Create English versions of key pages (Homepage, Features, Pricing)", "impact": "Citability could rise from 28 to 50+"},
+    {"action": "Add SoftwareApplication schema to /download and Homepage", "impact": "Schema +10 points, enables product rich results"},
+    {"action": "Replace anonymous 'editor' with named authors + Person schema", "impact": "Content E-E-A-T: +10 points"},
+    {"action": "Create profiles on G2, Capterra, and Trustpilot", "impact": "Brand authority: +15 points"},
+    {"action": "Create LinkedIn company page with complete information", "impact": "Brand authority: +5 points"},
+    {"action": "Build citation-ready FAQ content blocks (134-167 words each)", "impact": "Citability: +10 points"},
+    {"action": "Publish 3-5 verifiable case studies with named companies and metrics", "impact": "Content experience: +8 points"},
+    {"action": "Fix privacy policy page (currently fails to load)", "impact": "Critical trust signal for quality raters and AI"},
+    {"action": "Add speakable property to BlogPosting and WebPage schemas", "impact": "AI citation readiness improvement"}
+  ],
+  "strategic": [
+    {"action": "Create Wikipedia article for ChatKnow (ensure notability criteria first)", "impact": "Strongest single signal for AI entity recognition"},
+    {"action": "Build Reddit presence in r/crossborder, r/ecommerce communities", "impact": "Major AI training and citation source"},
+    {"action": "Launch YouTube channel with English-language tutorials", "impact": "Video content feeds AI models directly"},
+    {"action": "Obtain SOC 2 or ISO 27001 certification", "impact": "Critical trust signal for SaaS handling customer data"},
+    {"action": "Create transparent company identity page (founding date, team, address)", "impact": "Impacts all four E-E-A-T dimensions simultaneously"},
+    {"action": "Restructure blog into pillar-cluster content model", "impact": "Builds topical authority for AI recognition"},
+    {"action": "Create competitive comparison content (ChatKnow vs alternatives)", "impact": "Demonstrates market expertise and serves high-intent queries"}
+  ],
+  "crawler_access": {
+    "GPTBot": {"platform": "OpenAI / ChatGPT", "status": "Allowed", "recommendation": "Keep allowed. Consider adding explicit Allow directive."},
+    "OAI-SearchBot": {"platform": "OpenAI Search", "status": "Allowed", "recommendation": "Keep allowed for ChatGPT web search citations."},
+    "ChatGPT-User": {"platform": "ChatGPT Browse", "status": "Allowed", "recommendation": "Keep allowed for real-time browsing."},
+    "ClaudeBot": {"platform": "Anthropic / Claude", "status": "Allowed", "recommendation": "Keep allowed for Claude AI citations."},
+    "PerplexityBot": {"platform": "Perplexity AI", "status": "Allowed", "recommendation": "Keep allowed for Perplexity search citations."},
+    "Google-Extended": {"platform": "Google Gemini / AIO", "status": "Allowed", "recommendation": "Keep allowed for Google AI Overviews."},
+    "Amazonbot": {"platform": "Amazon / Alexa", "status": "Allowed", "recommendation": "Keep allowed for voice search."},
+    "Bytespider": {"platform": "ByteDance / TikTok", "status": "Allowed", "recommendation": "Keep allowed for Chinese market reach."},
+    "CCBot": {"platform": "Common Crawl", "status": "Allowed", "recommendation": "Keep allowed - feeds multiple AI training datasets."},
+    "Applebot-Extended": {"platform": "Apple Intelligence", "status": "Allowed", "recommendation": "Keep allowed for Apple AI features."},
+    "Cohere-ai": {"platform": "Cohere AI", "status": "Allowed", "recommendation": "Keep allowed for enterprise AI citations."},
+    "FacebookBot": {"platform": "Meta AI", "status": "Allowed", "recommendation": "Keep allowed for Meta AI citations."}
+  }
+}
